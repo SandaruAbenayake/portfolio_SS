@@ -879,6 +879,18 @@ main {
   text-align: left;
   width: 100%;
   color: inherit;
+  overflow: hidden;
+}
+.blog-card__cover {
+  display: block;
+  width: calc(100% + 44px);
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: -22px -22px 18px;
+  object-fit: contain;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
 }
 .blog-card:hover {
   border-color: var(--cyan);
@@ -1042,6 +1054,15 @@ main {
 
 /* Rich tutorial content stays within the portfolio's terminal palette. */
 .blog-modal--tutorial { max-width: 900px; }
+.blog-modal__cover {
+  display: block;
+  width: calc(100% + 64px);
+  max-width: none;
+  max-height: 360px;
+  margin: -32px -32px 24px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
 .tutorial-read-time {
   color: var(--text-faint);
   font: 0.76rem var(--font-mono);

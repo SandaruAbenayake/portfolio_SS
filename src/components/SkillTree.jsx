@@ -11,7 +11,7 @@ import './SkillTree.css';
 
 const icons = {
   hub: FiUser, html: FiCode, css: FiLayers, javascript: FiZap, typescript: FiCode,
-  react: FiCpu, 'framer-motion': FiActivity, nextjs: FiLayers, python: FiCode,
+  react: FiCpu, 'framer-motion': FiActivity, nextjs: FiLayers, swift: FiCode, python: FiCode,
   flask: FiPackage, node: FiServer, rest: FiLink, php: FiCode, spring: FiCpu,
   java: FiCpu, mysql: FiDatabase, mongodb: FiDatabase, wordpress: FiGlobe, woocommerce: FiShoppingBag,
   linux: FiTerminal, git: FiGitBranch, actions: FiActivity, runner: FiTerminal,

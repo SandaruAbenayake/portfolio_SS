@@ -57,10 +57,10 @@ export default function Blogs() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
             >
+              {post.cover && (
+                <img className="blog-card__cover" src={post.cover} alt="" aria-hidden="true" />
+              )}
               <div className="blog-card__head">
-                {post.icon && (
-                  <img className="blog-card__icon" src={post.icon} alt="" aria-hidden="true" />
-                )}
                 <h3 className="blog-card__title">{post.title}</h3>
                 <FiArrowUpRight className="blog-card__ext" />
               </div>
@@ -110,10 +110,10 @@ export default function Blogs() {
                 <FiX />
               </button>
 
+              {active.cover && (
+                <img className="blog-modal__cover" src={active.cover} alt={`${active.title} cover`} />
+              )}
               <div className="blog-modal__header">
-                {active.icon && (
-                  <img className="blog-modal__icon" src={active.icon} alt="" aria-hidden="true" />
-                )}
                 <div>
                   <h3 className="blog-modal__title">{active.title}</h3>
                   <span className="blog-modal__date">{active.date}</span>

@@ -51,6 +51,7 @@ export const skillNodes = [
   { id: 'framer-motion', name: 'Framer Motion', branch: 'frontend', special: true, x: 590, y: 50, tier: 'supporting', proficiency: 62, years: '1+ year overall', description: 'Motion and transitions that make interface state changes feel clear.', projects: ['Portfolio'] },
   { id: 'nextjs', name: 'Next.js', branch: 'frontend', x: 700, y: 70, tier: 'advanced', proficiency: 70, years: '1+ year overall', description: 'React framework for structured, production-ready web applications.', projects: ['Freelance client work'] },
   { id: 'vercel', name: 'Vercel', branch: 'frontend', x: 480, y: 70, tier: 'supporting', proficiency: 62, years: '1+ year overall', description: 'Hosting and deploying React frontend applications.', projects: ['UserDesk AI - AI-Powered User Management System'] },
+  { id: 'swift', name: 'Swift', branch: 'frontend', x: 710, y: 145, tier: 'supporting', proficiency: 35, years: 'Currently learning', description: 'Learning Swift fundamentals and SwiftUI while building a personal expense tracker for iOS.', projects: ['Personal Expense Tracker'] },
   { id: 'python', name: 'Python', branch: 'backend', branches: ['backend', 'ai'], x: 800, y: 45, tier: 'advanced', proficiency: 76, years: '1+ year overall', description: 'Backend development and project-based computer vision and machine-learning work.', projects: ['Palm Harvest Pro', 'Face Mask Detection', 'Volume Balance'] },
   { id: 'opencv', name: 'OpenCV', branch: 'ai', x: 70, y: 50, tier: 'advanced', proficiency: 70, years: 'Project-based learning', description: 'Capturing and processing webcam frames for real-time computer vision applications.', projects: ['Face Mask Detection', 'Volume Balance'] },
   { id: 'cnn', name: 'CNN Classification', branch: 'ai', x: 185, y: 50, tier: 'supporting', proficiency: 65, years: 'Project-based learning', description: 'Applying convolutional neural networks to image-based face mask classification.', projects: ['Face Mask Detection'] },
@@ -80,7 +81,7 @@ export const skillNodes = [
 ];
 
 export const skillEdges = [
-  ['hub', 'javascript'], ['html', 'css'], ['css', 'javascript'],
+  ['hub', 'javascript'], ['hub', 'swift'], ['html', 'css'], ['css', 'javascript'],
   ['hub', 'opencv'], ['opencv', 'cnn'], ['cnn', 'tensorflow'], ['cnn', 'mobilenetv2'],
   ['opencv', 'mediapipe'], ['mediapipe', 'jupyter'],
   ['javascript', 'typescript'], ['typescript', 'react'], ['react', 'framer-motion'], ['react', 'nextjs'], ['react', 'vercel'],

@@ -279,10 +279,95 @@ export const mlProjects = [
 // Cards with a `sections` array open in a popup instead of navigating to `url`.
 export const blogs = [
   {
+    title: 'Learning Swift by Building a Personal Expense Tracker',
+    excerpt: 'A beginner-friendly introduction to Swift: variables, types, optionals, functions, structs, and SwiftUI, using my iOS expense tracker as the example.',
+    date: '1 Dec 2026',
+    readTime: '8 min',
+    cover: '/images/PersonalExpenseTracker_Portfolio.png',
+    tags: ['Swift', 'iOS', 'SwiftUI', 'Beginner', 'Personal Finance'],
+    blocks: [
+      { type: 'heading', id: 'swift-intro', text: 'Why I’m learning Swift' },
+      { type: 'paragraph', text: 'I’m building a Personal Expense Tracker for iOS, and Swift is the language I’m using to learn how native Apple apps are made. Swift is Apple’s programming language for building apps across platforms such as iOS, iPadOS, macOS, watchOS, and tvOS. It is designed to make common code easier to read while catching many mistakes early through its type system.' },
+      { type: 'paragraph', text: 'This post is a practical introduction for anyone starting Swift. I’ll explain a few core ideas through a small expense-tracking example, then connect them to the screens and behavior an iPhone app needs.' },
+      { type: 'link', href: 'https://github.com/SandaruAbenayake/PersonalExpenseTracker/tree/main', text: 'View my Personal Expense Tracker project on GitHub' },
+      { type: 'heading', id: 'swift-basics', text: 'Start with values and types' },
+      { type: 'paragraph', text: 'Swift uses let for a value that should not change and var for one that can. Prefer let when you can: it makes the intent clear and helps prevent accidental edits. Swift also infers a value’s type from what you assign, though you can write the type explicitly when it helps readability.' },
+      { type: 'code', label: 'Swift · values and types', code: `let title = "Lunch"
+var amount: Double = 1250.50
+let currencyCode = "LKR"
+var isRecurring = false` },
+      { type: 'paragraph', text: 'Here, title is a String, amount is a Double for decimal numbers, currencyCode is another String, and isRecurring is a Bool. Swift checks that you use each value in a way that matches its type. For money, choose a representation and rounding strategy deliberately in a real app; floating-point values can have precision surprises.' },
+      { type: 'heading', id: 'optionals', text: 'Optionals: a value that may be missing' },
+      { type: 'paragraph', text: 'An expense may have an optional note. Swift represents “there may be a value, or there may be none” with an Optional. A question mark after the type marks it as optional. You must safely unwrap it before using the value as an ordinary string.' },
+      { type: 'code', label: 'Swift · optional values', code: `var note: String? = "Team lunch"
+
+if let note {
+    print("Note: \\(note)")
+} else {
+    print("No note added")
+}` },
+      { type: 'paragraph', text: 'This check makes missing data explicit. It is useful for optional notes, an image the user has not selected, or a date filter that has not been set.' },
+      { type: 'heading', id: 'models', text: 'Group related data in a struct' },
+      { type: 'paragraph', text: 'A struct gives a meaningful name to a group of related values. An Expense model can describe one transaction, while an enum can limit categories to a known set of choices.' },
+      { type: 'code', label: 'Swift · expense model', code: `enum ExpenseCategory: String, CaseIterable, Identifiable {
+    case food = "Food"
+    case travel = "Travel"
+    case bills = "Bills"
+    case other = "Other"
+
+    var id: String { rawValue }
+}
+
+struct Expense: Identifiable {
+    let id = UUID()
+    var title: String
+    var amount: Decimal
+    var category: ExpenseCategory
+    var date: Date
+    var note: String?
+}` },
+      { type: 'paragraph', text: 'Identifiable gives each expense a stable identity, which is useful when SwiftUI displays a list. Decimal is often a better fit than Double for decimal money calculations. This model is only the in-memory shape of a transaction; saving it between app launches needs a persistence layer.' },
+      { type: 'heading', id: 'functions', text: 'Use functions for small jobs' },
+      { type: 'paragraph', text: 'A function packages work behind a name. For example, a total function can add the amounts in a list of expenses. Giving the function a clear input and return type makes it easier to read and reuse.' },
+      { type: 'code', label: 'Swift · calculate a total', code: `func total(for expenses: [Expense]) -> Decimal {
+    expenses.reduce(0) { result, expense in
+        result + expense.amount
+    }
+}` },
+      { type: 'paragraph', text: 'The [Expense] type means an array of Expense values. reduce starts with zero and combines each transaction amount into one total. A production tracker might also filter by month or category before calculating a total.' },
+      { type: 'heading', id: 'swiftui', text: 'Connect the model to a SwiftUI screen' },
+      { type: 'paragraph', text: 'SwiftUI is Apple’s declarative UI framework. You describe what the screen should look like for a given state, and SwiftUI updates the view when that state changes. A small form can collect a description and amount; a list can show saved transactions.' },
+      { type: 'code', label: 'SwiftUI · simple expense form', code: `import SwiftUI
+
+struct AddExpenseView: View {
+    @State private var title = ""
+    @State private var amountText = ""
+
+    var body: some View {
+        Form {
+            TextField("What did you spend on?", text: $title)
+            TextField("Amount", text: $amountText)
+                .keyboardType(.decimalPad)
+        }
+        .navigationTitle("New Expense")
+    }
+}` },
+      { type: 'paragraph', text: '@State tells SwiftUI that these values belong to the view’s changing state. The dollar sign creates a binding, connecting a text field to the value it edits. This example collects input only; a complete screen should validate the amount, create an Expense, and save it.' },
+      { type: 'heading', id: 'next-steps', text: 'What I’m learning next' },
+      { type: 'paragraph', text: 'The language basics are only the start of an expense tracker. I also need to think about input validation, accessible forms, dates and currency formatting, transaction categories, charts, and reliable local storage. Each feature is a chance to practice one Swift concept in a real app context.' },
+      { type: 'callout', tone: 'tip', title: 'A good way to practice', text: 'Build one small feature at a time. Start with an expense model, then add a form, display a list, calculate a total, and finally save data so it is still there after relaunching.' },
+      { type: 'heading', id: 'further-reading', text: 'Further reading' },
+      { type: 'paragraph', text: 'I also wrote about Swift and its role in Apple app development. For a current, detailed language reference, Apple’s Swift documentation and The Swift Programming Language guide are good next stops.' },
+      { type: 'link', href: 'https://www.linkedin.com/pulse/swift-programming-language-powering-future-ios-apple-abenayake-udqcc/', text: 'Read my LinkedIn article: Swift Programming Language Powering the Future of iOS' },
+      { type: 'link', href: 'https://docs.swift.org/swift-book/documentation/the-swift-programming-language/', text: 'Read The Swift Programming Language guide' },
+    ],
+  },
+  {
     title: "CI/CD with GitHub Actions on AWS EC2: A Beginner's Step-by-Step Guide (Node.js + Nginx + PM2)",
     excerpt: 'I’ll take a small Node.js app from a manual EC2 deployment to an automatic release every time you push to GitHub. We’ll build the path one piece at a time, explain every command, and finish with a live app behind Nginx.',
     date: '13 Nov 2026',
     readTime: '12 min',
+    cover: '/images/images.png',
     tags: ['AWS', 'EC2', 'Linux', 'Nginx', 'PM2', 'CI/CD', 'GitHub Actions'],
     blocks: [
       { type: 'heading', id: 'intro', text: 'Before we begin' },
@@ -371,7 +456,7 @@ export const blogs = [
     excerpt:
       'A lesson from building Palm Harvest Pro: why manual visual inspection breaks down at scale, and how to decide what actually needs machine learning versus a simple rule.',
     date: 'August 2026',
-    icon: '/images/icon.png',
+    cover: '/images/icon.png',
     tags: ['Machine Learning', 'Computer Vision', 'Engineering', 'Automation'],
     sections: [
       {
@@ -445,7 +530,7 @@ export const blogs = [
     excerpt:
       'A mobile + web ML pipeline that reads fruit-bunch color to predict the optimal oil palm harvest day — my final-year dissertation.',
     date: 'March 2026',
-    icon: '/images/icon.png',
+    cover: '/images/icon.png',
     tags: ['Machine Learning', 'YOLO', 'React Native', 'FastAPI', 'Dissertation'],
     meta: [
       { label: 'Author', value: 'M. S. N. Abenayake (st20284499)' },
